@@ -1,6 +1,7 @@
 # this allows us to use code from
 # the open-source pygame library
 # throughout this file
+import sys
 import pygame
 from asteroidfield import AsteroidField
 from player import Player
@@ -31,6 +32,10 @@ def main():
         updatable.update(dt)
         for thing in drawable:
             thing.draw(screen)
+        for asteroid in asteroids:
+            if asteroid.collision(player) == True:
+                print ("Game over!")
+                sys.exit()
         pygame.display.flip()
 if __name__ == "__main__":
     main()
