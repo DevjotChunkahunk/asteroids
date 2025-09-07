@@ -36,6 +36,10 @@ def main():
         for thing in drawable:
             thing.draw(screen)
         for asteroid in asteroids:
+            for bullet in shots:
+                if asteroid.collision(bullet) == True:
+                    bullet.kill()
+                    asteroid.split()
             if asteroid.collision(player) == True:
                 print ("Game over!")
                 sys.exit()
